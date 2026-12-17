@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Attach Mate</title>
+<!--
+  パッケージのQRコードの転送ページ。
+  行き先を変えるときは、下の2か所（content="0; url=..." と const to = "..."）を同じURLに書き換えるだけ。
+  QRコード自体は作り直さなくてよい。
+-->
+<meta http-equiv="refresh" content="0; url=../">
+<script>
+  const to = "../";
+  location.replace(to);
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #FFEB00; color: #111;
+         font: 500 15px/1.8 "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif; letter-spacing: .06em; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+  <p><a href="../">Attach Mate のページへ</a></p>
+</body>
+</html>

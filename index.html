@@ -286,6 +286,9 @@
   @media(max-width:960px){
     .methods div {grid-template-columns:1fr;gap:4px;padding:19px 0}
   }
+  .mates-link {background:var(--yellow); display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px 36px; text-align:center; padding:clamp(24px,4vw,54px) 0}
+  .mates-link a:last-child {background:#111;color:white;padding:12px 22px;border:0;font-size:15px}
+  .mates-link a {display:inline-block; padding:12px 0 9px; border-bottom:2px solid; text-decoration:none; font-size:clamp(16px,2vw,22px);font-weight:700}
 </style>
 </head>
 <body>
@@ -352,6 +355,8 @@
       <img style="--r: 1.5" src="images/scene-0367.jpg" alt="目と腕と足を付けた革のバッグが、ベンチに腰かけている" width="1600" height="1066" loading="lazy">
     </div>
   </section>
+
+  <div class="mates-link"><a href="mates.html">みんなのアタッチメイトを見る</a><a href="mates.html#register">名札をつくって投稿する</a></div>
 
   <!-- PARTS（写真は既存のパッケージ写真。英語名と価格のみ） -->
   <section class="parts" id="parts" aria-labelledby="parts-label">

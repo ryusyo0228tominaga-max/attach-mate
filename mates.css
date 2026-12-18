@@ -67,3 +67,9 @@ dialog{border:0;max-height:92svh;width:min(510px,94vw);padding:32px;color:inheri
 .tools button{font-size:14px;min-height:44px}
 #useCrop{border-radius:28px;padding:10px 26px}
 @media(max-width:350px){#crop{padding:14px}.tools button{font-size:13px}#useCrop{padding-inline:18px}}
+#finished{text-align:center;width:min(500px,94vw);padding:22px}
+#finished img{width:min(100%,48svh);margin:0 auto 18px;border-radius:16px}
+#finished a,#finished small{display:block}
+#finished a{padding:12px 5px;font-weight:700;font-size:15px}
+#finished .action{text-decoration:none}
+#backEdit{font-size:14px;margin-top:14px;text-decoration:underline}

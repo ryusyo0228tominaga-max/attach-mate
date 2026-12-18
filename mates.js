@@ -182,6 +182,30 @@ el('submission').onsubmit=async e=>{
   const birthday=month.value?Number(month.value)+'月'+Number(day.value)+'日':'';
   el('badgeImage').src=el('downloadBadge').href=makeBadge(name,personality,birthday);
   el('downloadPhoto').href=saved.canvas.toDataURL('image/png');
+  const birthdayValue=month.value?month.value+'-'+day.value:null;
+  const key=JSON.stringify([name,personality,birthdayValue]);
+  const sent=saved.posted===key;
+  el('share').hidden=sent;
+  el('receipt').textContent=sent?'投稿を受け付けました。確認後に掲載します。':'';
+  el('share').onclick=()=>{
+   const dialog=el('publish'),form=el('publishForm'),close=dialog.querySelector('.close');
+   form.reset();el('postStatus').textContent='';
+   form.onsubmit=async event=>{
+    event.preventDefault();
+    if(!el('consent').checked||el('post').disabled||saved.posted===key)return;
+    el('post').disabled=close.disabled=true;
+    dialog.oncancel=e=>e.preventDefault();
+    el('postStatus').textContent='送信中です…';
+    try{
+     await upload(saved.canvas,name,personality,birthdayValue);
+     saved.posted=key;el('share').hidden=true;
+     el('receipt').textContent='投稿を受け付けました。確認後に掲載します。';
+     dialog.close();
+    }catch{el('postStatus').textContent='送信できませんでした。接続を確認して、もう一度お試しください。'}
+    finally{el('post').disabled=close.disabled=false;dialog.oncancel=null}
+   };
+   dialog.showModal();
+  };
   el('finished').showModal();el('finished').scrollTop=0;
  }catch{el('error').textContent='画像を作れませんでした。もう一度お試しください。'}
  finally{el('send').disabled=false}
@@ -195,3 +219,17 @@ function openRegistration(){
 window.addEventListener('hashchange',openRegistration);
 openRegistration();
 load();
+
+async function upload(canvas,item,personality,birthday){
+ let blob;
+ for(const quality of [.86,.75,.6,.45]){
+  blob=await new Promise(done=>canvas.toBlob(done,'image/jpeg',quality));
+  if(blob&&blob.size<=1048576)break;
+ }
+ if(!blob||blob.size>1048576)throw Error();
+ const r=await fetch(api+'/rest/v1/rpc/mate_register',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({p_name:item,p_personality:personality,p_birthday:birthday,p_consent:true})});
+ if(!r.ok)throw Error();
+ const filename=await r.json();
+ const result=await fetch(bucket+encodeURIComponent(filename),{method:'POST',headers:{...headers,'Content-Type':'image/jpeg','Cache-Control':'max-age=0'},body:blob});
+ if(!result.ok)throw Error();
+}

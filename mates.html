@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>みんなのアタッチメイト | Attach Mate</title>
 <link rel="preload" as="image" href="images/logo.svg">
-<link rel="stylesheet" href="mates.css?v=badge2">
-<script defer src="mates.js?v=badge2"></script>
+<link rel="stylesheet" href="mates.css?v=badge3">
+<script defer src="mates.js?v=badge3"></script>
 </head>
 <body>
 <header><a href="index.html"><img src="images/logo.svg" width="165" alt="Attach Mate トップへ"></a><button class="action" id="register">名札をつくる</button></header>
@@ -39,7 +39,7 @@
 </div>
 <div class="notes">
 <small>写真は10MBまで（JPEG・PNG・WebP）</small>
-<p>写真と名札はこの端末で画像にします。サイトには送信されません。</p>
+<p>できあがった名札は、手元に保存したり、みんなに投稿したりできます。保存するだけなら、写真も名札も送信されません。</p>
 <p role="alert" id="error"></p>
 <button class="action" id="send">名札を仕上げる</button>
 </div>
@@ -58,7 +58,20 @@
 <h2 id="finishedTitle">できあがり</h2>
 <img id="badgeImage" alt="完成した名札">
 <a class="action" id="downloadBadge" download="attach-mate.png">名札を画像で保存</a>
+<button id="share" class="action">みんなに投稿する</button>
+<p id="receipt" role="status"></p>
 <a id="downloadPhoto" download="attach-mate-photo.png">プロフィール写真だけを保存</a>
 <small>スマホで名札を保存できないときは、画像を長押ししてください。</small>
 <button id="backEdit">編集に戻る</button>
+</dialog>
+<dialog id="publish" aria-labelledby="publishTitle">
+<button class="close" aria-label="戻る">×</button>
+<h2 id="publishTitle">みんなに投稿する</h2>
+<form id="publishForm">
+<p>写真となまえ、入力した性格と誕生日が、確認後に「みんなのアタッチメイト」に掲載されます。</p>
+<p>顔や住所が写っていないか、もう一度確認してください。</p>
+<label class="consent"><input type="checkbox" required id="consent">自分で撮った写真で、掲載に同意します。</label>
+<p id="postStatus" role="status"></p>
+<button class="action" id="post">投稿を送信する</button>
+</form>
 </dialog></body></html>
